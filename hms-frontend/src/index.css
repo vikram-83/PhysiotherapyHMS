@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Colour tokens are HSL triplets (no hsl() wrapper) so Tailwind can append the
+ * opacity of utilities like `bg-primary/10`. Every colour in the app resolves
+ * through one of these variables - components never carry raw hex/palette values.
+ *
+ * Brand: cool near-white (#F5F9F8) canvas, white cards, Teal (#1F5F5B) primary.
+ * `primary-bright` is the saturated accent for icon tiles, chart series and the
+ * dark-mode active nav fill; `primary` is the ink and filled-button teal that carries
+ * white text (including the light-mode active nav).
+ * Contrast pairs are verified by `npm run check:contrast`.
+ */
+@layer base {
+  :root {
+    --background: 165 25% 97%;
+    --foreground: 176 41% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 176 41% 13%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 176 41% 13%;
+
+    --primary: 176 51% 25%;
+    --primary-foreground: 0 0% 100%;
+    --primary-bright: 174 75% 34%;
+    --primary-bright-foreground: 176 55% 9%;
+
+    --secondary: 168 24% 94%;
+    --secondary-foreground: 176 51% 25%;
+
+    --muted: 168 20% 94%;
+    --muted-foreground: 168 11% 34%;
+
+    --accent: 170 30% 93%;
+    --accent-foreground: 176 41% 13%;
+
+    --destructive: 4 76% 40%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Status colours are text/icon inks in light mode; painted fills only carry
+       the matching `*-foreground` (near-white) ink. */
+    --warning: 31 89% 29%;
+    --warning-foreground: 0 0% 100%;
+    --success: 149 56% 27%;
+    --success-foreground: 0 0% 100%;
+    --info: 205 65% 33%;
+    --info-foreground: 0 0% 100%;
+
+    /* `border` is decorative (dividers, card rims). `border-strong` is for
+       interactive outlines - form controls and their focus rings. */
+    --border: 168 20% 89%;
+    --border-strong: 172 12% 42%;
+    --input: 172 12% 42%;
+    --ring: 176 51% 25%;
+
+    --overlay: 176 15% 10%;
+
+    --chart-1: 174 75% 34%;
+    --chart-2: 176 51% 25%;
+    --chart-3: 205 65% 33%;
+    --chart-4: 31 89% 33%;
+    --chart-5: 190 10% 38%;
+
+    --scrollbar-thumb: 168 15% 82%;
+    --scrollbar-thumb-hover: 168 12% 70%;
+
+    --shadow-color: 176 40% 22%;
+
+    --radius: 0.75rem;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 175 30% 8%;
+    --foreground: 45 18% 91%;
+
+    --card: 173 31% 11%;
+    --card-foreground: 45 18% 91%;
+    --popover: 173 31% 11%;
+    --popover-foreground: 45 18% 91%;
+
+    --primary: 175 40% 51%;
+    --primary-foreground: 175 30% 8%;
+    --primary-bright: 172 62% 55%;
+    --primary-bright-foreground: 175 35% 8%;
+
+    --secondary: 173 32% 20%;
+    --secondary-foreground: 168 33% 88%;
+
+    --muted: 174 28% 15%;
+    --muted-foreground: 167 11% 65%;
+
+    --accent: 173 30% 17%;
+    --accent-foreground: 45 18% 91%;
+
+    --destructive: 4 92% 69%;
+    --destructive-foreground: 175 30% 8%;
+
+    --warning: 36 89% 65%;
+    --warning-foreground: 175 30% 8%;
+    --success: 148 47% 56%;
+    --success-foreground: 175 30% 8%;
+    --info: 206 70% 70%;
+    --info-foreground: 175 30% 8%;
+
+    --border: 173 27% 20%;
+    --border-strong: 170 19% 41%;
+    --input: 170 19% 41%;
+    --ring: 175 40% 51%;
+
+    --overlay: 0 0% 0%;
+
+    --chart-1: 172 62% 55%;
+    --chart-2: 173 47% 66%;
+    --chart-3: 206 70% 70%;
+    --chart-4: 36 89% 65%;
+    --chart-5: 167 11% 65%;
+
+    --scrollbar-thumb: 172 25% 23%;
+    --scrollbar-thumb-hover: 171 25% 31%;
+
+    --shadow-color: 175 30% 3%;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    @apply border-border;
+    /* Tailwind ships #fff; a white offset halo is wrong on the dark canvas. */
+    --tw-ring-offset-color: hsl(var(--background));
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  ::selection {
+    background-color: hsl(var(--primary) / 0.24);
+    color: hsl(var(--foreground));
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  /* Chrome paints autofilled credentials from its own palette; keep them on the
+     active surface so the login form stays legible in dark mode. */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: hsl(var(--foreground));
+    -webkit-box-shadow: 0 0 0 1000px hsl(var(--card)) inset;
+    caret-color: hsl(var(--foreground));
+  }
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--scrollbar-thumb)) transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--scrollbar-thumb));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--scrollbar-thumb-hover));
+}
+
+/*
+ * Sonner ships its own light palette defaults. These selectors are prefixed with
+ * `html` so they win over the sheet it injects at runtime.
+ */
+html [data-sonner-toaster] {
+  --normal-bg: hsl(var(--popover));
+  --normal-text: hsl(var(--popover-foreground));
+  --normal-border: hsl(var(--border));
+  --success-bg: hsl(var(--popover));
+  --success-text: hsl(var(--success));
+  --success-border: hsl(var(--border));
+  --error-bg: hsl(var(--popover));
+  --error-text: hsl(var(--destructive));
+  --error-border: hsl(var(--border));
+  --warning-bg: hsl(var(--popover));
+  --warning-text: hsl(var(--warning));
+  --warning-border: hsl(var(--border));
+  --info-bg: hsl(var(--popover));
+  --info-text: hsl(var(--info));
+  --info-border: hsl(var(--border));
+}
+html [data-sonner-toast] [data-description] {
+  color: hsl(var(--muted-foreground));
+}
+html [data-sonner-toast] [data-icon] {
+  color: hsl(var(--primary));
+}
+html [data-sonner-toast][data-type="success"] [data-icon] {
+  color: hsl(var(--success));
+}
+html [data-sonner-toast][data-type="error"] [data-icon] {
+  color: hsl(var(--destructive));
+}
+html [data-sonner-toast][data-type="warning"] [data-icon] {
+  color: hsl(var(--warning));
+}
+html [data-sonner-toast][data-type="info"] [data-icon] {
+  color: hsl(var(--info));
+}
+html [data-sonner-toast] [data-button] {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+html [data-sonner-toast] [data-cancel] {
+  background: hsl(var(--muted));
+  color: hsl(var(--muted-foreground));
+}
+html [data-sonner-toast] [data-close-button] {
+  background: hsl(var(--popover));
+  border-color: hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+}
