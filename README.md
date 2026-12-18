@@ -2,7 +2,7 @@
 
 A multi-tenant Hospital Management System (SaaS) built on the MERN stack. One platform serves many hospitals, and each hospital's data is isolated at the database layer.
 
-**Live demo:** [hms-project-hhtz.vercel.app](https://hms-project-hhtz.vercel.app)
+**Live demo:** 
 
 ## Tech stack
 
@@ -16,7 +16,7 @@ A multi-tenant Hospital Management System (SaaS) built on the MERN stack. One pl
 
 PhysiotherapyHMS runs a hospital's daily work in one system: OPD registration and appointments, the live waiting queue, consultations, IPD admissions, lab, pharmacy, billing and reports. The platform owner onboards each hospital as its own tenant, and a hospital's users can never see another hospital's data.
 
-The repository holds two deployable projects, `hms-backend` (Express API) and `hms-frontend` (React app). Each one installs and runs on its own.
+The repository holds two deployable projects, `hms-backend` (Express API) and `py-frontend` (React app). Each one installs and runs on its own.
 
 ## Features
 
@@ -51,7 +51,7 @@ The repository holds two deployable projects, `hms-backend` (Express API) and `h
 
 _All screenshots show the seeded demo data created by `npm run seed:demo` (Physiotherapy Demo Hospital)._
 
-<table>
+<!-- <table>
   <tr>
     <td align="center" width="33%"><b>Landing page</b></td>
     <td align="center" width="33%"><b>Login</b></td>
@@ -102,7 +102,7 @@ _All screenshots show the seeded demo data created by `npm run seed:demo` (Physi
     <td><img src="screenshots/14-audit-logs.png" alt="Audit log viewer" width="100%" /></td>
     <td><img src="screenshots/15-settings.png" alt="Hospital settings" width="100%" /></td>
   </tr>
-</table>
+</table> -->
 
 ## Quick start
 
@@ -118,7 +118,7 @@ npm run dev                   # http://localhost:5000
 ```
 
 ```bash
-cd hms-frontend
+cd py-frontend
 npm install
 cp .env.example .env          # VITE_API_URL=http://localhost:5000
 npm run dev                   # http://localhost:3000
@@ -141,7 +141,7 @@ Backend (`hms-backend/.env`):
 | `APP_TIMEZONE` | Timezone for "today" logic, default `Asia/Karachi` |
 | `PORT` | Local dev port only |
 
-Frontend (`hms-frontend/.env`): `VITE_API_URL`, the base URL of the backend. Only `VITE_` variables reach the browser, so keep secrets out of this file.
+Frontend (`py-frontend/.env`): `VITE_API_URL`, the base URL of the backend. Only `VITE_` variables reach the browser, so keep secrets out of this file.
 
 ## Scripts
 
@@ -187,7 +187,7 @@ On Vercel, `api/index.js` wraps the Express app for serverless use, and cron end
 
 ## Deployment
 
-1. Import the repository into Vercel twice: one project with Root Directory `hms-backend`, one with `hms-frontend`.
+1. Import the repository into Vercel twice: one project with Root Directory `hms-backend`, one with `py-frontend`.
 2. In the backend project, set every backend variable (including `CRON_SECRET`). Its `vercel.json` routes traffic through `api/index.js` and schedules the cron jobs.
 3. In the frontend project, set `VITE_API_URL` to the deployed backend URL.
 4. Set `CLIENT_URL` on the backend to the deployed frontend URL, then deploy both.

@@ -37,5 +37,5 @@ Thumbs.db
 *.sln
 *.sw?
 
-# Internal notes, kept out of the published repository
+
 docs/
