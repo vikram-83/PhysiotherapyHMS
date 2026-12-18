@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "hms-backend": {
+      "root": "hms-backend",
+      "framework": "express"
+    },
+    "hms-frontend": {
+      "root": "hms-frontend",
+      "framework": "vite"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "hms-backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "hms-frontend"
+      }
+    }
+  ]
+}
